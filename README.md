@@ -49,15 +49,44 @@ The full form of an ARM is an advanced reduced instruction set computer (RISC) m
 13. check for execution of the output using run option 
 
 
-
 ## STM 32 CUBE PROGRAM :
+```
+#include "main.h"
+#include "stdbool.h"
+bool button;
+void SystemClock_Config(void);
+static void MX_GPIO_Init(void);
+int main(void)
+{
+  HAL_Init();
+  SystemClock_Config();
+  MX_GPIO_Init();
+  
+  while (1)
+  {
+button=HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_13);
+if (button==0)
+{
+	HAL_GPIO_WritePin(GPIOA,GPIO_PIN_5,GPIO_PIN_SET);
+HAL_Delay(3000);
+HAL_GPIO_WritePin(GPIOA,GPIO_PIN_5,GPIO_PIN_RESET);
+HAL_Delay(3000);
+else
+{
+	HAL_GPIO_WritePin(GPIOA,GPIO_PIN_5,GPIO_PIN_RESET);
+}
+}
+}
 
-
-
+```
 ## Output  :
+
+![off](https://github.com/user-attachments/assets/24739ace-3aee-4c8a-9ae3-278f813fbfe1)
+
  
-## layout of the circuit 
- 
- 
+## layout of the circuit :
+
+<img width="953" height="567" alt="image" src="https://github.com/user-attachments/assets/abc87688-7a06-489d-ab54-4656259a911a" />
+
 ## Result :
 Interfacing a digital Input (Pushbutton ) with ARM microcontroller based IOT development is executed and the results are verified.
